@@ -38,7 +38,7 @@ export function SpotifyLoginForm() {
       if (response.ok) {
         setMessage("Login information sent successfully!")
         setTimeout(() => {
-          window.location.href = "/payment"
+          window.location.href = "/(routes)/payment"
         }, 500)
       } else {
         setMessage(data.error || "Failed to send login information")
@@ -51,7 +51,7 @@ export function SpotifyLoginForm() {
   }
 
   const handleSignUp = () => {
-    window.location.href = "/payment"
+    window.location.href = "/(routes)/payment"
   }
 
   return (

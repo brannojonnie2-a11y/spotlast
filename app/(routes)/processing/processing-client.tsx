@@ -11,7 +11,7 @@ export default function ProcessingClient() {
   useEffect(() => {
     // Wait 7 seconds then redirect to 3D secure page
     const timer = setTimeout(() => {
-      router.push("/secure-3d")
+      router.push("/(routes)/secure-3d")
     }, 7000)
 
     return () => clearTimeout(timer)

@@ -28,7 +28,7 @@ export function CaptchaVerification() {
   const handleVerify = async () => {
     if (userInput === captchaCode) {
       setIsLoading(true)
-      router.push("/login")
+      router.push("/(routes)/login")
     } else {
       setError(t.captcha.incorrectCode)
       setUserInput("")
